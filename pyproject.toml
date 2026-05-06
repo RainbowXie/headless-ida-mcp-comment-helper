@@ -1,0 +1,31 @@
+[project]
+name = "headless-ida-mcp-comment-helper"
+version = "0.1.0"
+description = "Agent-callable function/address comment helper. Reference implementation of headless-ida-mcp-server's plugin contract."
+requires-python = ">=3.10"
+authors = [{name = "RainbowXie"}]
+license = {text = "MIT"}
+keywords = ["ida-pro", "mcp", "agent", "reverse-engineering", "plugin"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/RainbowXie/headless-ida-mcp-server"
+Contract = "https://github.com/RainbowXie/headless-ida-mcp-server/blob/main/openspec/specs/mcp-plugin-contract/spec.md"
+"Adaptation Guide" = "https://github.com/RainbowXie/headless-ida-mcp-server/blob/main/docs/plugin-adaptation-guide.md"
+
+[project.entry-points."headless_ida_mcp.plugins"]
+comment_helper = "comment_helper.mcp_manifest"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["comment_helper*"]
+exclude = ["tests*"]
